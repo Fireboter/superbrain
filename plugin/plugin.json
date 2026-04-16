@@ -1,0 +1,22 @@
+{
+  "name": "superbrain",
+  "displayName": "SuperBrain",
+  "version": "1.0.0",
+  "description": "A persistent, self-maintaining AI brain for Claude Code. 4-layer memory, proactive Telegram communication, self-cleaning maintenance, and pre-built skills. One-command install.",
+  "author": "Your Name",
+  "license": "MIT",
+  "homepage": "https://github.com/[author]/claude-superbrain",
+  "installScript": "install.sh",
+  "skills": [
+    "template/tools/skills/thinking-protocol.md",
+    "template/tools/skills/install-tool.md",
+    "template/tools/skills/design-agent.md",
+    "template/tools/skills/verification-before-completion.md",
+    "template/tools/skills/context-before-action.md"
+  ],
+  "mcpServers": {},
+  "requiredPlugins": [
+    "claude-mem@thedotmack",
+    "context7@claude-plugins-official"
+  ]
+}

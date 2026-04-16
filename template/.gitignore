@@ -1,0 +1,12 @@
+memory.db
+memory.db-shm
+memory.db-wal
+memory.db.backup.*
+*.local.*
+state/
+logs/
+archive/
+.env
+__pycache__/
+*.pyc
+.DS_Store
