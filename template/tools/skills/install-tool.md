@@ -9,12 +9,13 @@ description: Research and install new MCPs, skills, or CLI tools. Always present
 
 ## Steps
 
-1. **Clarify the need** — what capability is missing? What would success look like?
+1. **Clarify the need** — what capability is missing? What would success look like? First check if capability already exists (inactive source or unregistered MCP) using capabilities MCP `list_capabilities`. If found inactive, propose activation instead of new install.
 
 2. **Research options** (run all in parallel):
    a. Context7: is there an official MCP for this library? (`resolve-library-id('[name]')`)
    b. WebSearch: "[need] MCP Claude Code site:github.com"
    c. WebSearch: "[need] Claude Code plugin 2025"
+   d. mcp-connections: search for pre-built connectors via Composio/Zapier/Make
 
 3. **Evaluate** top 3 options:
    - Source reliability (official > verified community > unknown)
@@ -34,7 +35,7 @@ description: Research and install new MCPs, skills, or CLI tools. Always present
 5. **Wait for confirmation.** Never install without explicit user reply.
 
 6. **On confirmation:**
-   a. Run install command.
+   a. Detect OS via `python3 -c "import platform; print(platform.system())"`. On Windows: try `winget install [package]` first; fall back to npm/pip/scoop as appropriate. Run install command.
    b. Add to `~/.claude/settings.json` plugins list (if MCP).
    c. Call a basic function to verify it works.
    d. Add entry to `tools/TOOL_REGISTRY.md`.

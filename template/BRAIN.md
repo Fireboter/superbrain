@@ -31,6 +31,7 @@ Context scoping rules (managed by context_injector.py):
 - CWD matches a project path in INDEX.md → load that project's CLAUDE.md + graph
 - No match → global scope (BRAIN.md + INDEX.md only)
 - Stale graph (>7 days) → schedule rebuild at session end
+- Capability check: before installing any tool, run list_capabilities() to check if it already exists inactive
 
 # [Telegram]
 
@@ -56,7 +57,8 @@ Always-on MCPs (loaded every session):
   - claude-mem: episodic memory
 
 Lazy MCPs (loaded via subagent when needed):
-  - computer, playwright, diagram-mcp, sequential-thinking
+  - computer, playwright, diagram-mcp, sequential-thinking, semgrep, notebooklm, github, playwright, mcp-connections
+Local LLM (optional): set LOCAL_LLM_URL in .env for cost-free routine maintenance tasks
 
 All installed tools indexed in: tools/TOOL_REGISTRY.md
 

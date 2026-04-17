@@ -1,5 +1,7 @@
 # Daily Maintenance Tasks
 
+> **Performance tip:** Routine maintenance tasks (archiving, health checks, graph rebuilds) can run on a local LLM (e.g. Ollama) to save API costs. Configure `LOCAL_LLM_URL` in `.env` to enable. Complex analysis (memory reconciliation, telemetry loop) always uses the primary model.
+
 Run these steps in order. Log to `knowledge/wiki/maintenance/[YYYY-MM-DD].md`.
 
 ## Step 1 — Archive old activity logs
@@ -10,6 +12,14 @@ Archive `logs/sessions/` folders older than 30 days → `archive/logs/sessions/[
 For each project in `INDEX.md` with status "active":
   - Check last rebuild timestamp in `projects/[name]/knowledge/GRAPH_REPORT.md`.
   - If not rebuilt in 24h: run `graphify update [path]`.
+
+## Step 2.5 — Static analysis scan (if semgrep available)
+Check if semgrep is installed: `semgrep --version 2>/dev/null`.
+If available, for each active project in INDEX.md:
+  - Run: `semgrep scan [project_path] --config auto --json --quiet 2>/dev/null`
+  - Filter findings with severity HIGH or CRITICAL.
+  - If any found: log to `knowledge/wiki/maintenance/[date]-semgrep.md` and send Tier 2 Telegram: "Semgrep found [N] HIGH/CRITICAL issues in [project]. Review: knowledge/wiki/maintenance/[date]-semgrep.md"
+If semgrep not installed: skip silently.
 
 ## Step 3 — MCP health check
 For each MCP in `tools/TOOL_REGISTRY.md` (Always-On and Lazy sections):

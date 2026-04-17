@@ -36,6 +36,17 @@
           }
         ]
       }
+    ],
+    "PreCompact": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ~/.brain/tools/scripts/pre_compact.py"
+          }
+        ]
+      }
     ]
   },
   "permissions": {
